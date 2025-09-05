@@ -27,7 +27,7 @@ jobs:
       if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.trigger-nightly }}
       # Run InvokeCI on the v1.4-andium branch (which will publish nightly python and extensions)
       # Additionally, run NightlyTests on the main branch just to see that we dont break anything. (no upload)
-      # After 1.4 is released, we should run InvokeCI on both branches so that we publish nightly artifacts for the main (v1.4) branch too
+      # After 1.4 is released, we should run InvokeCI on both branches so that we publish nightly artifacts for the main (v1.5) branch too
       run: |
         ./trigger.sh duckdb '{"ref": "refs/heads/main"}' NightlyTests.yml
         ./trigger.sh duckdb '{"ref": "refs/heads/v1.4-andium"}' NightlyTests.yml
